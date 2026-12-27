@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/consumer.xsd">
+    <consumer name="skriptdigital_mailskript_unsubscribe_mail"
+              queue="skriptdigital_mailskript_unsubscribe_mail"
+              connection="db"
+              handler="SkriptDigital\MailSkript\Model\Queue\UnsubscribeMailConsumer::process"
+              maxMessages="100"/>
+</config>

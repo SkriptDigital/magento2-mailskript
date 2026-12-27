@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- Own leaf resource, never a parent node or a core resource. Switch: skriptdigital_mailskript/newsletter/sync_enabled (off = 404). -->
+    <route url="/V1/mailskript/newsletter/sync" method="POST">
+        <service class="SkriptDigital\MailSkript\Api\NewsletterSyncInterface" method="sync"/>
+        <resources>
+            <resource ref="SkriptDigital_MailSkript::newsletter_sync"/>
+        </resources>
+    </route>
+</routes>

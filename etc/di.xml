@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="SkriptDigital\MailSkript\Api\NewsletterSyncInterface" type="SkriptDigital\MailSkript\Model\Sync\NewsletterSyncService"/>
+    <preference for="SkriptDigital\MailSkript\Api\Data\NewsletterSyncItemInterface" type="SkriptDigital\MailSkript\Model\Sync\SyncItem"/>
+    <preference for="SkriptDigital\MailSkript\Api\Data\NewsletterSyncResultInterface" type="SkriptDigital\MailSkript\Model\Sync\SyncResult"/>
+    <preference for="SkriptDigital\MailSkript\Api\Data\UnsubscribeMailMessageInterface" type="SkriptDigital\MailSkript\Model\Queue\UnsubscribeMailMessage"/>
+</config>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Integration:etc/integration/integration_file.xsd">
+    <!-- Created (inactive) by setup:upgrade. The merchant opens System > Extensions > Integrations and clicks Activate.
+         No endpoint / identity link: no pop-up flow, the four OAuth values are shown after Activate > Allow.
+         Narrowest set MailSkript needs (Magento adds the parent ids itself): read customers, read websites /
+         store views, and the write-back route of this module. Never Magento_Customer::manage. -->
+    <integration name="SkriptDigital MailSkript">
+        <email>hello@mailskript.com</email>
+        <resources>
+            <resource name="Magento_Customer::customer"/>
+            <resource name="Magento_Backend::store"/>
+            <resource name="SkriptDigital_MailSkript::newsletter_sync"/>
+        </resources>
+    </integration>
+</config>

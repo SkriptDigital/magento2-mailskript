@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="skriptdigital" translate="label" sortOrder="900">
+            <label>Skript Digital</label>
+        </tab>
+        <section id="skriptdigital_mailskript" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>MailSkript</label>
+            <tab>skriptdigital</tab>
+            <resource>SkriptDigital_MailSkript::config</resource>
+            <group id="newsletter" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Newsletter sync</label>
+                <field id="sync_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable unsubscribe write-back (REST)</label>
+                    <comment>Yes (default): POST /rest/V1/mailskript/newsletter/sync is available, but only to the integration "SkriptDigital MailSkript" once you have activated it (System > Extensions > Integrations) or another integration that was given the resource "Newsletter sync". The endpoint can only move subscribers to Unsubscribed, never the other way. No: the route answers 404. Default scope only. See the module README.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
