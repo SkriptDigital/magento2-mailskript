@@ -21,21 +21,41 @@ the address as subscribed.
 
 Please report problems with other releases in the issue tracker.
 
-## Install
+## Install with Composer (recommended)
+
+Connect to the server where Magento runs (SSH), go to the Magento root folder (the one with `bin/magento`) and run the commands as the
+Magento file system owner:
 
     composer require skriptdigital/module-mailskript
     bin/magento module:enable SkriptDigital_MailSkript
     bin/magento setup:upgrade
-    bin/magento setup:di:compile        # production mode
+
+In production mode, then build the code and static files (use your store's locales):
+
+    bin/magento setup:di:compile
+    bin/magento setup:static-content:deploy tr_TR en_US
+
+Finally:
+
     bin/magento cache:flush
 
-Without Composer, copy the repository content to `app/code/SkriptDigital/MailSkript` and run the same commands from `module:enable` on.
+`setup:upgrade` registers the queue and creates the (inactive) integration. Continue with "Set up the integration" below.
 
-`setup:upgrade` registers the queue and creates the (inactive) integration. Remove: `bin/magento module:disable SkriptDigital_MailSkript` and `composer remove skriptdigital/module-mailskript` (or delete the folder).
+The package is public on [Packagist](https://packagist.org/packages/skriptdigital/module-mailskript); no extra repository or access key is needed for it.
+If you deploy from git, commit `composer.json` and `composer.lock` after `composer require`, then run `composer install` on the server.
+
+**Update:** `composer update skriptdigital/module-mailskript`, then the same `bin/magento` commands from `setup:upgrade` on.
+
+**Remove:** `bin/magento module:disable SkriptDigital_MailSkript`, then `composer remove skriptdigital/module-mailskript` and `bin/magento setup:upgrade`.
+
+### Without Composer
+
+Copy the repository content to `app/code/SkriptDigital/MailSkript` and run the same commands from `module:enable` on. To remove it, disable the module and delete the folder.
+Do not keep a copy in `app/code` next to the Composer package: Magento stops with "module already registered".
 
 ## Set up the integration (admin, no permission selection)
 
-The module creates the integration for you. After `setup:upgrade` (see Install):
+The module creates the integration for you. After `setup:upgrade` (see Install with Composer):
 
 1. System > Extensions > Integrations: the entry **SkriptDigital MailSkript** is listed (status Inactive). Click **Activate**, review the list of access rights, click **Allow**.
    Magento shows four values (Consumer Key, Consumer Secret, Access Token, Access Token Secret). Copy them.
