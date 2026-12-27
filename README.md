@@ -16,7 +16,7 @@ the address as subscribed.
 
 | Magento | Status |
 |---|---|
-| 2.4.7-p8 | installation and integration setup verified |
+| 2.4.7-p8 | installation, integration setup and two-way unsubscribe sync with MailSkript verified |
 | 2.4.4 - 2.4.6, 2.4.8, 2.4.9 | designed to work, not tested yet |
 
 Please report problems with other releases in the issue tracker.
